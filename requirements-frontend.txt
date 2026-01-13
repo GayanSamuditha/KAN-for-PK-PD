@@ -1,0 +1,9 @@
+# Frontend requirements for KAN for PK/PD Benchmark
+# Install with: pip install -r requirements-frontend.txt
+
+streamlit>=1.28.0
+plotly>=5.15.0
+pandas>=1.3.0
+numpy>=1.21.0
+matplotlib>=3.5.0
+seaborn>=0.11.0

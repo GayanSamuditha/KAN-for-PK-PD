@@ -201,6 +201,26 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
+# KAN for PK/PD specific
+# Large generated data files (can be recreated with scripts)
+data/simulated_pkpd_dataset.pkl
+results/mechanistic_fits.pkl
+results/mechanistic_fits_frontend.pkl
+results/training_summary.pkl
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
 # Marimo
 marimo/_static/
 marimo/_lsp/

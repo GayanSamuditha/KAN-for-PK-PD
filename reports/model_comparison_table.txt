@@ -1,0 +1,9 @@
+Model Performance Comparison
+==================================================
+
+            rmse mae  r2  
+mechanistic  .4f  .4f  .4f
+mlp          .4f  .4f  .4f
+neural_ode   .4f  .4f  .4f
+kan_direct   .4f  .4f  .4f
+kan_param    .4f  .4f  .4f

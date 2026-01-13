@@ -1,0 +1,39 @@
+# Low-Data Efficiency Sweep Configuration
+defaults:
+  - _self_
+
+# Subject counts for data efficiency curve
+subject_counts: [10, 20, 50, 100, 200, 500]
+
+# Training settings (per sweep point)
+training:
+  seeds_per_count: 5  # for error bars
+  seeds: [42, 43, 44, 45, 46]
+
+# Models to evaluate
+models: ["mechanistic", "mlp", "neuralode", "kan"]
+
+# Base configs for each model (will be merged)
+base_configs:
+  mechanistic: "fit_mechanistic.yaml"
+  mlp: "train_mlp.yaml"
+  neuralode: "train_neuralode.yaml"
+  kan: "train_kan.yaml"
+
+# Metrics to track
+metrics:
+  - "rmse"
+  - "mae"
+  - "rmse_log"
+  - "auc_error"
+  - "cmax_error"
+
+# Data
+data:
+  full_dataset_path: "data/simulated_pkpd_dataset.pkl"
+
+# Output
+output:
+  results_dir: "results/lowdata_sweep/"
+  summary_file: "results/lowdata_summary.pkl"
+  plot_file: "reports/figures/data_efficiency.png"

@@ -1,0 +1,72 @@
+# PK/PD Dataset Simulation Configuration
+defaults:
+  - _self_
+
+# Population parameters (typical values for oral drug)
+population:
+  CL_pop: 10.0    # L/h, clearance
+  V_pop: 50.0     # L, volume of distribution
+  Ka_pop: 1.5     # 1/h, absorption rate
+  F: 0.8          # bioavailability
+
+# Inter-subject variability (omega^2)
+variability:
+  omega_CL: 0.3   # CV ~0.5 for CL
+  omega_V: 0.2    # CV ~0.45 for V
+  omega_Ka: 0.5   # CV ~0.7 for Ka
+
+# Covariates
+covariates:
+  weight:
+    mean: 70.0
+    std: 15.0
+    min: 40.0
+    max: 120.0
+  age:
+    mean: 45.0
+    std: 15.0
+    min: 18.0
+    max: 80.0
+  sex_ratio: 0.5  # proportion female
+
+# Covariate effects (allometric scaling)
+covariate_effects:
+  CL_weight_power: 0.75
+  V_weight_power: 1.0
+
+# Measurement noise
+noise:
+  sigma_p: 0.15   # proportional error CV
+  sigma_a: 0.5    # additive error (ng/mL)
+  LLOQ: 0.1       # lower limit of quantification (ng/mL)
+
+# Dosing regimens
+dosing:
+  regimens:
+    single_dose:
+      doses: [100.0]  # mg
+      times: [0.0]    # hours
+    multi_dose_q12h:
+      doses: [100.0, 100.0, 100.0, 100.0, 100.0]  # mg
+      times: [0.0, 12.0, 24.0, 36.0, 48.0]        # hours
+
+# Sparse sampling schedules
+sampling:
+  rich: [0.5, 1.0, 2.0, 4.0, 8.0, 12.0, 24.0]  # hours
+  sparse: [1.0, 4.0, 12.0, 24.0]                 # hours
+  time_jitter: 0.1   # ±10% jitter
+  missing_rate: 0.2  # 20% random missingness
+
+# Dataset generation
+dataset:
+  n_subjects: 500
+  n_samples_per_subject: 4  # for sparse sampling
+  train_split: 0.7
+  val_split: 0.15
+  test_split: 0.15
+  random_seed: 42
+
+# Output settings
+output:
+  save_path: "data/simulated_pkpd_dataset.pkl"
+  save_csv: true

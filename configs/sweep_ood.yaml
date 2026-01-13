@@ -1,0 +1,51 @@
+# Out-of-Distribution Generalization Sweep Configuration
+defaults:
+  - _self_
+
+# OOD test types
+ood_tests:
+  dose_shift:
+    train_dose_range: [50.0, 200.0]    # mg
+    test_dose_range: [300.0, 500.0]    # mg
+  covariate_shift:
+    train_weight_range: [50.0, 90.0]   # kg
+    test_weight_range: [90.0, 120.0]   # kg
+  regimen_shift:
+    train_regimen: "single_dose"
+    test_regimen: "multi_dose_q12h"
+  sampling_shift:
+    train_schedule: "sparse"
+    test_schedule: "rich"
+
+# Training settings
+training:
+  n_seeds: 3
+  seeds: [42, 43, 44]
+
+# Models to evaluate
+models: ["mechanistic", "mlp", "neuralode", "kan"]
+
+# Base configs for each model
+base_configs:
+  mechanistic: "fit_mechanistic.yaml"
+  mlp: "train_mlp.yaml"
+  neuralode: "train_neuralode.yaml"
+  kan: "train_kan.yaml"
+
+# Metrics to track
+metrics:
+  - "rmse"
+  - "mae"
+  - "rmse_log"
+  - "auc_error"
+  - "cmax_error"
+
+# Data
+data:
+  base_dataset_path: "data/simulated_pkpd_dataset.pkl"
+
+# Output
+output:
+  results_dir: "results/ood_sweep/"
+  summary_file: "results/ood_summary.pkl"
+  plot_file: "reports/figures/ood_performance.png"

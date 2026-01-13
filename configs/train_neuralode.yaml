@@ -1,0 +1,48 @@
+# Neural ODE Training Configuration
+defaults:
+  - _self_
+
+# Model architecture (structured compartments)
+model:
+  latent_dim: 2      # [A_gut, A_central]
+  hidden_dims: [64, 32]
+  dropout: 0.0
+  activation: "tanh"
+
+# Neural ODE settings
+ode:
+  solver: "dopri5"
+  rtol: 1e-6
+  atol: 1e-8
+  max_steps: 1000
+
+# Training
+training:
+  batch_size: 32     # smaller for ODE stability
+  learning_rate: 0.001
+  weight_decay: 1e-4
+  epochs: 150
+  early_stopping_patience: 15
+  loss_function: "mse"
+
+# Validation
+validation:
+  val_metric: "rmse"
+  val_check_interval: 1.0
+
+# Uncertainty (bootstrap)
+uncertainty:
+  n_bootstrap: 50
+  bootstrap_fraction: 0.8
+
+# Data
+data:
+  dataset_path: "data/simulated_pkpd_dataset.pkl"
+  max_time: 72.0    # hours, for integration bounds
+
+# Output
+output:
+  model_save_path: "models/neuralode_model.pt"
+  results_save_path: "results/neuralode_results.pkl"
+  log_experiment: true
+  random_seed: 42

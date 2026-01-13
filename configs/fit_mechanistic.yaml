@@ -1,0 +1,43 @@
+# Mechanistic PK Fit Configuration
+defaults:
+  - _self_
+
+# Fitting method
+fitting:
+  method: "least_squares"  # or "bayesian" if implementing MCMC
+  use_closed_form: true    # for single dose
+  use_superposition: true  # for multi-dose
+
+# Optimization settings
+optimization:
+  algorithm: "SLSQP"
+  max_iter: 1000
+  ftol: 1e-9
+  bounds:
+    CL: [0.1, 100.0]    # L/h
+    V: [1.0, 500.0]     # L
+    Ka: [0.01, 10.0]    # 1/h
+
+# Per-subject fitting
+per_subject:
+  initial_guess:
+    CL: 10.0
+    V: 50.0
+    Ka: 1.5
+  use_population_estimate: true  # start from pop params
+
+# Uncertainty (bootstrap)
+uncertainty:
+  n_bootstrap: 100
+  bootstrap_method: "subject_resample"  # resample subjects
+
+# Data
+data:
+  dataset_path: "data/simulated_pkpd_dataset.pkl"
+
+# Output
+output:
+  fits_save_path: "results/mechanistic_fits.pkl"
+  results_save_path: "results/mechanistic_results.pkl"
+  log_experiment: true
+  random_seed: 42

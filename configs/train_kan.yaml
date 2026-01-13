@@ -1,0 +1,60 @@
+# KAN Surrogate Training Configuration
+defaults:
+  - _self_
+
+# KAN architecture
+model:
+  variant: "kan_param"  # "kan_direct" or "kan_param"
+  grid_size: 5
+  spline_order: 3
+  grid_range: [-1, 1]
+  base_activation: "silu"
+
+# For KAN-direct (predict concentration directly)
+kan_direct:
+  hidden_dims: [5, 5]  # KAN layers
+  input_dim: null      # will be set based on features
+  output_dim: 1
+
+# For KAN-param (predict PK parameters)
+kan_param:
+  hidden_dims: [3, 3]  # smaller since predicting params
+  input_dim: 4         # covariates: weight, age, sex, dose
+  output_dim: 3        # CL, V, Ka
+
+# Regularization
+regularization:
+  lambda_l1: 1e-4
+  lambda_entropy: 1e-4
+  lambda_coef: 1e-4
+  lambda_coefdiff: 1e-4
+
+# Training
+training:
+  batch_size: 64
+  learning_rate: 0.01   # KAN often needs higher LR
+  weight_decay: 1e-4
+  epochs: 300
+  early_stopping_patience: 30
+  loss_function: "mse"
+
+# Validation
+validation:
+  val_metric: "rmse"
+  val_check_interval: 1.0
+
+# Uncertainty (deep ensemble)
+uncertainty:
+  n_ensemble: 5
+  ensemble_seeds: [42, 43, 44, 45, 46]
+
+# Data
+data:
+  dataset_path: "data/simulated_pkpd_dataset.pkl"
+
+# Output
+output:
+  model_save_path: "models/kan_model.pt"
+  results_save_path: "results/kan_results.pkl"
+  log_experiment: true
+  random_seed: 42

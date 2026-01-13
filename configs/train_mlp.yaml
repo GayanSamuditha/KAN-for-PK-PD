@@ -1,0 +1,47 @@
+# MLP Baseline Training Configuration
+defaults:
+  - _self_
+
+# Model architecture
+model:
+  hidden_dims: [128, 64, 32]
+  dropout: 0.1
+  activation: "relu"
+  output_activation: "softplus"  # for positive concentrations
+
+# Input features
+features:
+  time_log: true      # use log(time + eps)
+  normalize_continuous: true
+  embed_categorical: true
+  regimen_features: ["dose_interval", "dose_count", "time_since_last_dose"]
+
+# Training
+training:
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  epochs: 200
+  early_stopping_patience: 20
+  loss_function: "mse_log"  # MSE on log(C + eps)
+
+# Validation
+validation:
+  val_metric: "rmse"
+  val_check_interval: 1.0
+
+# Uncertainty (MC dropout)
+uncertainty:
+  n_samples: 50
+  dropout_rate_inference: 0.1
+
+# Data
+data:
+  dataset_path: "data/simulated_pkpd_dataset.pkl"
+
+# Output
+output:
+  model_save_path: "models/mlp_model.pt"
+  results_save_path: "results/mlp_results.pkl"
+  log_experiment: true
+  random_seed: 42
